@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLVT STUDIO | Match Center</title>
+<style>
+:root{--bg:#0b1019;--panel:#121b29;--line:#26364b;--text:#edf3fb;--muted:#91a1b6;--gold:#e8b84d;--green:#49c69a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#1c2b40,transparent 35%),linear-gradient(145deg,#0a0f18,#101a29);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1200px;margin:auto;padding:25px 18px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border:1px solid #8d713b;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px}
+.eyebrow{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:bold}
+h1{font-size:21px;letter-spacing:1px;margin:4px 0}
+.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:30px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 20px}
+.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+.hero p{font-size:13px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer}
+.btn{border:1px solid var(--line);background:#1a293b;color:var(--text);padding:10px 14px;border-radius:8px;font-weight:bold;font-size:12px}
+.btn:hover{filter:brightness(1.2)}
+.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.danger{color:#ffaaaa;background:#2a1d27;border-color:#75434a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}
+.stat,.panel{background:linear-gradient(145deg,#152235,#101927);border:1px solid var(--line);border-radius:13px}
+.stat{padding:16px}
+.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:7px}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:15px;align-items:start}
+.panel{padding:17px;margin-bottom:15px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panel h3{font-size:14px;margin:0}
+.sub,.notice{font-size:11px;color:var(--muted)}
+.notice{line-height:1.6;margin-top:10px}
+.team-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team-item{display:flex;align-items:center;gap:8px;background:#0e1826;border:1px solid #223249;padding:9px;border-radius:8px}
+.team-item input{min-width:0;width:100%;background:transparent;border:0;color:var(--text);outline:none;font-size:12px}
+.team-no{color:var(--gold);font-size:11px;font-weight:bold}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;color:var(--muted)}
+input,select{background:#0b1421;border:1px solid #2a3a50;color:var(--text);border-radius:7px;padding:9px;min-width:0;width:100%;font:inherit}
+input:focus{outline:1px solid var(--gold)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:530px}
+th{background:#1b2a3d;color:#aebdd0;text-transform:uppercase;font-size:10px;letter-spacing:1px;padding:12px 8px}
+td{padding:11px 8px;border-top:1px solid #233248;text-align:center;font-size:12px}
+td:first-child,th:first-child{text-align:left;padding-left:14px}
+.rank,.points{color:var(--gold);font-weight:900}
+.teamname{font-weight:bold;text-align:left}
+.entry-head,.match-entry{display:grid;grid-template-columns:1.2fr .7fr .7fr;gap:8px;align-items:center}
+.entry-head{font-size:10px;color:var(--muted);padding:0 8px 8px}
+.match-entry{padding:7px 0;border-bottom:1px solid #223249}
+.match-entry:last-child{border:0}
+.team-label{font-size:12px;font-weight:bold}
+.match-entry input{padding:8px}
+.empty{text-align:center;color:var(--muted);padding:23px;font-size:12px}
+.match-card{background:#0e1826;border:1px solid #24354b;border-radius:9px;padding:12px;margin-bottom:8px}
+.match-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.match-title strong{font-size:12px}
+.match-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.smallbtn{padding:6px 9px;font-size:10px}
+.foot{text-align:center;color:#687a91;font-size:10px;margin-top:25px;letter-spacing:1px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:17px 11px}.team-list{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.stat span{font-size:9px}.panel{padding:13px}.status{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">VL</div><div><div class="eyebrow">VLVT STUDIO</div><h1>MATCH CENTER</h1></div></div>
+ <div class="status">● LOCAL SCOREBOARD</div>
+</header>
+
+<section class="hero">
+ <div><h2>TOURNAMENT RANKING</h2><p>Quản lý trận đấu · Tự động tính điểm · Cập nhật bảng xếp hạng</p></div>
+ <div class="actions"><button class="btn" id="exportBtn">XUẤT CSV</button><button class="btn" id="resetBtn">ĐẶT LẠI</button></div>
+</section>
+
+<section class="stats">
+ <div class="stat"><span>TỔNG SỐ TEAM</span><strong id="teamCount">12</strong></div>
+ <div class="stat"><span>SỐ TRẬN ĐÃ LƯU</span><strong id="gameCount">0</strong></div>
+ <div class="stat"><span>TEAM DẪN ĐẦU</span><strong id="leader">—</strong></div>
+</section>
+
+<div class="layout">
+<div>
+<section class="panel">
+ <div class="panel-head"><h3>01 / DANH SÁCH ĐỘI</h3><span class="sub">Đổi tên tùy ý</span></div>
+ <div class="team-list" id="teamList"></div>
+ <p class="notice">Tên đội được lưu tự động trên trình duyệt.</p>
+</section>
+
+<section class="panel">
+ <div class="panel-head"><h3>02 / QUY TẮC TÍNH ĐIỂM</h3></div>
+ <div class="formgrid">
+  <div class="field"><label>Điểm mỗi Elim</label><input id="killPoint" type="number" min="0" value="1"></div>
+  <div class="field"><label>Điểm hạng 1</label><input id="firstBonus" type="number" min="0" value="12"></div>
+ </div>
+ <p class="notice">Mặc định: hạng 2 = 9 điểm; hạng 3–10 lần lượt 8–1 điểm; hạng 11–12 = 0 điểm. Pts = điểm hạng + Elims × điểm mỗi Elim.</p>
+</section>
+</div>
+
+<div>
+<section class="panel">
+ <div class="panel-head"><h3>03 / NHẬP KẾT QUẢ TRẬN</h3><span class="sub">12 team</span></div>
+ <div class="formgrid" style="margin-bottom:14px">
+  <div class="field"><label>Tên trận</label><input id="gameName" placeholder="Ví dụ: Game 1"></div>
+  <div class="field"><label>Ngày thi đấu</label><input id="gameDate" type="date"></div>
+ </div>
+ <div class="entry-head"><span>TEAM</span><span>HẠNG</span><span>ELIMS</span></div>
+ <div id="entryRows"></div>
+ <div class="actions" style="margin-top:14px"><button class="btn primary" id="saveGame">LƯU KẾT QUẢ</button><button class="btn" id="clearEntry">XÓA Ô NHẬP</button></div>
+ <p class="notice">Chỉ nhập các đội có tham gia trận. Mỗi hạng chỉ được sử dụng một lần.</p>
+</section>
+
+<section class="panel">
+ <div class="panel-head"><h3>04 / LỊCH SỬ TRẬN ĐẤU</h3><span class="sub" id="historyCount">0 trận</span></div>
+ <div id="history"><div class="empty">Chưa có trận đấu nào.</div></div>
+</section>
+</div>
+</div>
+
+<section class="panel">
+ <div class="panel-head"><h3>05 / BẢNG XẾP HẠNG TỔNG</h3><span class="sub">Tự động sắp xếp theo Pts</span></div>
+ <div class="table-wrap"><table><thead><tr><th>#</th><th>TEAM</th><th>BOOYAH</th><th>ELIMS</th><th>ĐIỂM HẠNG</th><th>PTS</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+</section>
+<div class="foot">VLVT STUDIO · MATCH CENTER · YOUR TOURNAMENT, YOUR RULES</div>
+</div>
+
+<script>
+(()=>{
+const KEY='vlvt_match_center_v1';
+const defaults={teams:Array.from({length:12},(_,i)=>`TEAM ${String(i+1).padStart(2,'0')}`),games:[],killPoint:1,firstBonus:12};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(defaults))}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+if(!Array.isArray(data.teams)||data.teams.length!==12)data.teams=defaults.teams.slice();
+if(!Array.isArray(data.games))data.games=[];
+const $=id=>document.getElementById(id);
+const placement=[12,9,8,7,6,5,4,3,2,1,0,0];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Trình duyệt không cho phép lưu dữ liệu.')}} 
+
+function renderTeams(){
+ $('teamList').innerHTML=data.teams.map((t,i)=>`<div class="team-item"><span class="team-no">${String(i+1).padStart(2,'0')}</span><input data-team="${i}" aria-label="Tên team ${i+1}" value="${esc(t)}"></div>`).join('');
+ document.querySelectorAll('[data-team]').forEach(inp=>inp.addEventListener('change',()=>{
+  const i=Number(inp.dataset.team);
+  data.teams[i]=inp.value.trim()||`TEAM ${String(i+1).padStart(2,'0')}`;
+  persist();renderAll();
+ }));
+}
+function renderEntry(){
+ $('entryRows').innerHTML=data.teams.map((t,i)=>`<div class="match-entry"><span class="team-label">${esc(t)}</span><input type="number" min="1" max="12" step="1" placeholder="—" data-rank="${i}" aria-label="Hạng ${esc(t)}"><input type="number" min="0" step="1" value="0" data-kills="${i}" aria-label="Elims ${esc(t)}"></div>`).join('');
+}
+function standings(){
+ const rows=data.teams.map((name,i)=>({name:name||`TEAM ${i+1}`,booyah:0,elims:0,place:0,pts:0}));
+ data.games.forEach(g=>g.results.forEach(r=>{
+  const x=rows[r.team];if(!x)return;
+  x.elims+=r.kills;x.place+=r.placePoints;x.pts+=r.total;
+  if(r.rank===1)x.booyah++;
+ }));
+ return rows.sort((a,b)=>b.pts-a.pts||b.booyah-a.booyah||b.elims-a.elims||b.place-a.place||a.name.localeCompare(b.name));
+}
+function renderRanking(){
+ $('rankingBody').innerHTML=standings().map((r,i)=>`<tr><td class="rank">${String(i+1).padStart(2,'0')}</td><td class="teamname">${esc(r.name)}</td><td>${r.booyah}</td><td>${r.elims}</td><td>${r.place}</td><td class="points">${r.pts}</td></tr>`).join('');
+ const s=standings();$('leader').textContent=s[0]&&s[0].pts>0?s[0].name:'—';
+}
+function renderHistory(){
+ $('historyCount').textContent=data.games.length+' trận';
+ if(!data.games.length){$('history').innerHTML='<div class="empty">Chưa có trận đấu nào.</div>';return}
+ $('history').innerHTML=[...data.games].reverse().map(g=>`<div class="match-card"><div class="match-title"><strong>${esc(g.name)}</strong><button class="btn danger smallbtn" data-delete="${esc(g.id)}">XÓA TRẬN</button></div><div class="match-meta">${esc(g.date||'Chưa có ngày')} · ${g.results.length} đội</div></div>`).join('');
+ document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{
+  if(confirm('Bạn chắc chắn muốn xóa trận này?')){data.games=data.games.filter(g=>g.id!==b.dataset.delete);persist();renderAll()}
+ }));
+}
+function renderAll(){
+ renderTeams();renderEntry();renderRanking();renderHistory();
+ $('teamCount').textContent=data.teams.length;$('gameCount').textContent=data.games.length;
+ $('killPoint').value=data.killPoint;$('firstBonus').value=data.firstBonus;
+}
+$('killPoint').addEventListener('change',e=>{data.killPoint=Math.max(0,Number(e.target.value)||0);persist()});
+$('firstBonus').addEventListener('change',e=>{data.firstBonus=Math.max(0,Number(e.target.value)||0);persist()});
+$('saveGame').addEventListener('click',()=>{
+ const results=[],used=new Set();let invalid='';
+ data.teams.forEach((_,i)=>{
+  const rankRaw=document.querySelector(`[data-rank="${i}"]`).value;
+  const killsRaw=document.querySelector(`[data-kills="${i}"]`).value;
+  if(rankRaw==='')return;
+  const rank=Number(rankRaw),kills=Number(killsRaw||0);
+  if(!Number.isInteger(rank)||rank<1||rank>12){invalid=`Hạng team ${i+1} phải từ 1 đến 12.`;return}
+  if(!Number.isInteger(kills)||kills<0){invalid=`Elims team ${i+1} phải là số nguyên không âm.`;return}
+  if(used.has(rank)){invalid=`Có nhiều đội cùng hạng ${rank}.`;return}
+  used.add(rank);
+  const placePoints=rank===1?Number(data.firstBonus):placement[rank-1];
+  results.push({team:i,rank,kills,placePoints,total:placePoints+kills*Number(data.killPoint)});
+ });
+ if(invalid){alert(invalid);return}
+ if(!results.length){alert('Hãy nhập kết quả ít nhất một team.');return}
+ data.games.push({id:String(Date.now()),name:$('gameName').value.trim()||`Game ${data.games.length+1}`,date:$('gameDate').value,results});
+ persist();$('gameName').value='';renderAll();alert('Đã lưu kết quả và cập nhật BXH!');
+});
+$('clearEntry').addEventListener('click',()=>{renderEntry();$('gameName').value='';$('gameDate').value=''});
+$('resetBtn').addEventListener('click',()=>{
+ if(confirm('Xóa toàn bộ dữ liệu trên trình duyệt này?')){data=JSON.parse(JSON.stringify(defaults));persist();renderAll()}
+});
+$('exportBtn').addEventListener('click',()=>{
+ const rows=[['Rank','Team','Booyah','Elims','Placement Points','Pts'],...standings().map((r,i)=>[i+1,r.name,r.booyah,r.elims,r.place,r.pts])];
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='VLVT_STUDIO_BXH.csv';a.click();URL.revokeObjectURL(url);
+});
+renderAll();
+})();
+</script>
+</body>
+</html>
