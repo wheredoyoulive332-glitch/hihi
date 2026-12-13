@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLVT STUDIO - Match Center</title>
+<style>
+:root{
+ --bg:#05080e;
+ --panel:#0a1321;
+ --panel2:#0d1b2e;
+ --border:#174575;
+ --blue:#55b3ff;
+ --text:#edf5ff;
+ --muted:#829bb8;
+ --gold:#ffd36a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ background-image:radial-gradient(ellipse at top,#10294a 0%,#05080e 65%);
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+.container{max-width:1450px;margin:auto;padding:25px 18px}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:48px;height:48px;display:grid;place-items:center;
+ border:1px solid var(--blue);border-radius:9px;
+ color:var(--blue);font-size:25px;font-weight:900
+}
+.brand h2{font-size:18px;letter-spacing:2px;margin:0}
+.brand p{font-size:9px;color:var(--muted);letter-spacing:2px;margin:5px 0 0}
+.live{color:var(--blue);font-size:10px;letter-spacing:1px}
+.hero,.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;padding:20px;margin-bottom:17px
+}
+.hero{position:relative;overflow:hidden}
+.hero:after{
+ content:"VLVT";position:absolute;right:20px;top:5px;
+ font-size:90px;font-weight:900;color:#ffffff08;
+ pointer-events:none
+}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:3px}
+.hero h1{font-size:32px;margin:12px 0}
+.hero p{font-size:12px;color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}
+.stat{
+ background:#091321;border:1px solid var(--border);
+ border-radius:9px;padding:15px
+}
+.stat small{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:8px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:1fr 1.45fr;gap:16px;align-items:start}
+.panel-title{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:15px
+}
+.panel-title h3{font-size:12px;letter-spacing:1px;margin:0}
+.section-no{color:var(--blue);font-size:10px}
+label{display:block;color:var(--muted);font-size:10px;margin:13px 0 6px}
+input,select{
+ width:100%;padding:11px;background:#050b14;
+ border:1px solid #1a4777;border-radius:6px;color:white;outline:none;
+}
+input:focus,select:focus{border-color:var(--blue)}
+button{
+ border:1px solid #205b96;background:#0d2b4b;color:white;
+ border-radius:6px;padding:10px 13px;font-size:10px;
+ font-weight:bold;cursor:pointer;transition:.15s;margin:3px 2px
+}
+button:hover{background:#1768bd}
+button.primary{background:#1264c5;border-color:#318be0}
+button.danger{background:#3b1520;border-color:#8b3045}
+button.small{padding:7px 9px}
+.editor-head,.editor-row{
+ display:grid;grid-template-columns:1.5fr .7fr .7fr;
+ gap:7px
+}
+.editor-head{margin-top:18px;color:var(--muted);font-size:10px}
+.editor-row{margin:7px 0}
+.editor-row input{min-width:0;font-size:11px;padding:10px}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
+.hint{font-size:10px;color:var(--muted);line-height:1.7;margin-top:13px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:490px}
+th{
+ background:var(--panel2);color:var(--blue);
+ font-size:10px;letter-spacing:1px
+}
+td,th{padding:13px 10px;border-bottom:1px solid #15314e;text-align:center}
+td{font-size:12px}
+td:nth-child(2),th:nth-child(2){text-align:left}
+tbody tr:nth-child(-n+3){background:#10243a}
+tbody tr:first-child td{font-weight:bold}
+tbody tr:first-child td:first-child{color:var(--gold)}
+.points{font-weight:900;color:var(--blue)}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.game-list{margin-top:15px}
+.game-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:10px;background:#091321;
+ border:1px solid #173b61;border-radius:7px;margin-top:7px
+}
+.game-item strong{font-size:11px}
+.game-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.game-actions{display:flex;gap:3px;flex-wrap:wrap}
+.notice{font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6}
+footer{text-align:center;color:#506782;font-size:9px;padding:25px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+@media(max-width:500px){
+ .container{padding:15px 10px}
+ .hero h1{font-size:25px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{grid-column:span 2}
+ .hero,.panel{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="brand">
+  <div class="logo">V</div>
+  <div>
+   <h2>VLVT STUDIO</h2>
+   <p>FREE FIRE MATCH CENTER</p>
+  </div>
+ </div>
+ <div class="live">● MATCH CENTER</div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">ESPORTS MANAGEMENT SYSTEM</div>
+ <h1>TOURNAMENT RANKING</h1>
+ <p>Quản lý kết quả trận đấu và tự động tổng hợp bảng xếp hạng giải đấu.</p>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <small>TỔNG SỐ TRẬN</small>
+  <strong id="matchCount">0</strong>
+ </div>
+ <div class="stat">
+  <small>TỔNG SỐ TEAM</small>
+  <strong id="teamCount">0</strong>
+ </div>
+ <div class="stat">
+  <small>ĐỘI ĐANG DẪN ĐẦU</small>
+  <strong id="leader">—</strong>
+ </div>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+ <div class="panel-title">
+  <h3>NHẬP KẾT QUẢ TRẬN ĐẤU</h3>
+  <span class="section-no">01 / INPUT</span>
+ </div>
+
+ <label>TÊN TRẬN ĐẤU</label>
+ <input id="gameName" value="GAME 1" maxlength="40">
+
+ <label>SỐ LƯỢNG ĐỘI</label>
+ <select id="teamNumber">
+  <option value="12">12 TEAM</option>
+  <option value="13">13 TEAM</option>
+  <option value="14">14 TEAM</option>
+  <option value="15" selected>15 TEAM</option>
+ </select>
+
+ <div class="editor-head">
+  <span>TÊN ĐỘI</span>
+  <span>HẠNG</span>
+  <span>KILLS</span>
+ </div>
+
+ <div id="editor"></div>
+
+ <div class="actions">
+  <button class="primary" id="saveButton">LƯU KẾT QUẢ</button>
+  <button id="newButton">TRẬN MỚI</button>
+  <button id="clearInputButton">XÓA Ô NHẬP</button>
+ </div>
+
+ <p class="hint">
+  ĐIỂM XẾP HẠNG<br>
+  Hạng 1: 12 điểm · Hạng 2: 9 điểm<br>
+  Hạng 3–10: 8 đến 1 điểm<br>
+  Hạng 11 trở đi: 0 điểm<br>
+  Mỗi kill: 1 điểm
+ </p>
+
+ <div class="notice" id="editorNotice"></div>
+
+ <div class="game-list">
+  <div class="panel-title">
+   <h3>DANH SÁCH TRẬN ĐÃ LƯU</h3>
+   <span class="section-no" id="savedCount">0 TRẬN</span>
+  </div>
+  <div id="gameList">
+   <div class="empty">CHƯA CÓ TRẬN ĐẤU</div>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="panel-title">
+  <h3>BẢNG XẾP HẠNG TỔNG</h3>
+  <span class="section-no">02 / RANKING</span>
+ </div>
+
+ <div class="actions">
+  <button id="jsonButton">XUẤT JSON</button>
+  <button id="csvButton">XUẤT CSV</button>
+  <button class="primary" id="pngButton">XUẤT PNG</button>
+  <button class="danger" id="deleteAllButton">XÓA TẤT CẢ</button>
+ </div>
+
+ <div class="table-wrap" id="ranking">
+  <div class="empty">CHƯA CÓ DỮ LIỆU</div>
+ </div>
+
+ <p class="notice">
+  BXH được sắp xếp theo PTS → BOOYAH → ELIMS.
+  Các trận có cùng tên đội sẽ được tự động cộng dồn.
+ </p>
+</section>
+
+</div>
+
+<footer>VLVT STUDIO © 2026 · MATCH CENTER</footer>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "vlvt_studio_matches_v2";
+
+const placementPoints = {
+  1:12, 2:9, 3:8, 4:7, 5:6,
+  6:5, 7:4, 8:3, 9:2, 10:1
+};
+
+let games = [];
+let editingIndex = -1;
+
+const $ = id => document.getElementById(id);
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    games = Array.isArray(parsed) ? parsed : [];
+  }catch(error){
+    console.error("Không thể đọc dữ liệu:",error);
+    games = [];
+  }
+}
+
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(games));
+    return true;
+  }catch(error){
+    alert("Không thể lưu dữ liệu. Hãy kiểm tra bộ nhớ trình duyệt.");
+    console.error(error);
+    return false;
+  }
+}
+
+function createEditor(values = []){
+  const count = Number($("teamNumber").value);
+  const box = $("editor");
+  box.innerHTML = "";
+
+  for(let i=0;i<count;i++){
+    const item = values[i] || {};
+
+    const row = document.createElement("div");
+    row.className = "editor-row";
+
+    const team = document.createElement("input");
+    team.className = "team";
+    team.placeholder = "TEAM " + (i+1);
+    team.value = item.name || "";
+
+    const rank = document.createElement("input");
+    rank.className = "rank";
+    rank.type = "number";
+    rank.min = "1";
+    rank.max = String(count);
+    rank.placeholder = "Hạng";
+    rank.value = item.rank ?? "";
+
+    const kills = document.createElement("input");
+    kills.className = "kills";
+    kills.type = "number";
+    kills.min = "0";
+    kills.placeholder = "Kills";
+    kills.value = item.kills ?? "";
+
+    row.append(team,rank,kills);
+    box.appendChild(row);
+  }
+}
+
+function readEditor(){
+  const rows = [...document.querySelectorAll(".editor-row")];
+  const teams = [];
+  const max = rows.length;
+
+  for(let i=0;i<rows.length;i++){
+    const row = rows[i];
+
+    const name = row.querySelector(".team").value.trim();
+    const rankValue = row.querySelector(".rank").value.trim();
+    const killsValue = row.querySelector(".kills").value.trim();
+
+    if(!name){
+      if(rankValue || killsValue){
+        throw new Error("Dòng " + (i+1) + " có hạng hoặc kills nhưng chưa có tên đội.");
+      }
+      continue;
+    }
+
+    if(rankValue === "" || killsValue === ""){
+      throw new Error("Hãy nhập đủ hạng và kills cho " + name + ".");
+    }
+
+    const rank = Number(rankValue);
+    const kills = Number(killsValue);
+
+    if(!Number.isInteger(rank) || rank < 1 || rank > max){
+      throw new Error("Hạng của " + name + " phải từ 1 đến " + max + ".");
+    }
+
+    if(!Number.isInteger(kills) || kills < 0){
+      throw new Error("Kills của " + name + " không hợp lệ.");
+    }
+
+    teams.push({name,rank,kills});
+  }
+
+  if(!teams.length){
+    throw new Error("Bạn chưa nhập đội nào.");
+  }
+
+  const names = teams.map(t=>t.name.toLocaleLowerCase());
+  if(new Set(names).size !== names.length){
+    throw new Error("Tên team trong một trận không được trùng.");
+  }
+
+  const ranks = teams.map(t=>t.rank);
+  if(new Set(ranks).size !== ranks.length){
+    throw new Error("Thứ hạng trong một trận không được trùng.");
+  }
+
+  return teams;
+}
+
+function saveGame(){
+  try{
+    const teams = readEditor();
+    const name = $("gameName").value.trim() ||
+      "GAME " + (games.length+1);
+
+    const game = {name,teams};
+
+    const updated = [...games];
+
+    if(editingIndex >= 0){
+      updated[editingIndex] = game;
+    }else{
+      updated.push(game);
+    }
+
+    games = updated;
+
+    if(!persist()) return;
+
+    editingIndex = -1;
+    resetEditor();
+    renderAll();
+
+    alert("Đã lưu kết quả thành công!");
+  }catch(error){
+    alert(error.message || "Có lỗi khi lưu trận.");
+  }
+}
+
+function resetEditor(){
+  editingIndex = -1;
+  $("gameName").value = "GAME " + (games.length+1);
+  $("saveButton").textContent = "LƯU KẾT QUẢ";
+  createEditor();
+}
+
+function newGame(){
+  resetEditor();
+}
+
+function clearInput(){
+  if(!confirm("Xóa toàn bộ nội dung đang nhập?")) return;
+  resetEditor();
+}
+
+function editGame(index){
+  const game = games[index];
+  if(!game) return;
+
+  editingIndex = index;
+  $("gameName").value = game.name;
+  $("teamNumber").value = String(
+    Math.max(12,Math.min(15,game.teams.length))
+  );
+
+  $("saveButton").textContent = "CẬP NHẬT TRẬN";
+  createEditor(game.teams);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteGame(index){
+  if(!confirm("Bạn có chắc muốn xóa trận này?")) return;
+
+  games.splice(index,1);
+
+  if(!persist()) return;
+
+  resetEditor();
+  renderAll();
+}
+
+function deleteAll(){
+  if(!games.length){
+    alert("Chưa có dữ liệu để xóa.");
+    return;
+  }
+
+  if(!confirm("Xóa TOÀN BỘ trận đấu và BXH?")) return;
+
+  games = [];
+  if(!persist()) return;
+
+  resetEditor();
+  renderAll();
+}
+
+function getStandings(){
+  const map = {};
+
+  games.forEach(game=>{
+    if(!game || !Array.isArray(game.teams)) return;
+
+    game.teams.forEach(team=>{
+      if(!team || !team.name) return;
+
+      const key = team.name.trim().toLocaleLowerCase();
+      const rank = Number(team.rank);
+      const kills = Number(team.kills) || 0;
+
+      if(!map[key]){
+        map[key] = {
+          name:team.name.trim(),
+          elims:0,
+          booyah:0,
+          pts:0,
+          matches:0
+        };
+      }
+
+      map[key].elims += kills;
+      map[key].booyah += rank === 1 ? 1 : 0;
+      map[key].pts += (placementPoints[rank] || 0) + kills;
+      map[key].matches++;
+    });
+  });
+
+  return Object.values(map).sort((a,b)=>
+    b.pts-a.pts ||
+    b.booyah-a.booyah ||
+    b.elims-a.elims ||
+    a.name.localeCompare(b.name)
+  );
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function renderRanking(){
+  const data = getStandings();
+
+  $("matchCount").textContent = games.length;
+  $("teamCount").textContent = data.length;
+  $("leader").textContent = data.length ? data[0].name : "—";
+
+  if(!data.length){
+    $("ranking").innerHTML =
+      '<div class="empty">CHƯA CÓ DỮ LIỆU</div>';
+    return;
+  }
+
+  $("ranking").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>RANK</th>
+          <th>TEAM</th>
+          <th>ELIMS</th>
+          <th>BOOYAH</th>
+          <th>PTS</th>
+          <th>MATCH</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.map((team,index)=>`
+          <tr>
+            <td>${String(index+1).padStart(2,"0")}</td>
+            <td><b>${escapeHTML(team.name)}</b></td>
+            <td>${team.elims}</td>
+            <td>${team.booyah}</td>
+            <td class="points">${team.pts}</td>
+            <td>${team.matches}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderGames(){
+  $("savedCount").textContent = games.length + " TRẬN";
+
+  if(!games.length){
+    $("gameList").innerHTML =
+      '<div class="empty">CHƯA CÓ TRẬN ĐẤU</div>';
+    return;
+  }
+
+  $("gameList").innerHTML = games.map((game,index)=>`
+    <div class="game-item">
+      <div>
+        <strong>${escapeHTML(game.name)}</strong>
+        <small>${game.teams.length} đội tham gia</small>
+      </div>
+      <div class="game-actions">
+        <button class="small" data-edit="${index}">SỬA</button>
+        <button class="small danger" data-delete="${index}">XÓA</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderAll(){
+  renderRanking();
+  renderGames();
+}
+
+function downloadFile(filename,content,type){
+  const blob = new Blob([content],{type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportJSON(){
+  downloadFile(
+    "VLVT-STUDIO-results.json",
+    JSON.stringify({
+      games,
+      standings:getStandings()
+    },null,2),
+    "application/json;charset=utf-8"
+  );
+}
+
+function exportCSV(){
+  const data = getStandings();
+
+  const rows = [
+    ["RANK","TEAM","ELIMS","BOOYAH","PTS","MATCH"],
+    ...data.map((team,index)=>[
+      index+1,
+      team.name,
+      team.elims,
+      team.booyah,
+      team.pts,
+      team.matches
+    ])
+  ];
+
+  const csv = "\ufeff" + rows.map(row=>
+    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
+  ).join("\r\n");
+
+  downloadFile(
+    "VLVT-STUDIO-ranking.csv",
+    csv,
+    "text/csv;charset=utf-8"
+  );
+}
+
+function exportPNG(){
+  const data = getStandings();
+
+  if(!data.length){
+    alert("Chưa có dữ liệu!");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 210 + data.length*62;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#05080e";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.strokeStyle = "#1768bd";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(15,15,1170,canvas.height-30);
+
+  ctx.fillStyle = "#55b3ff";
+  ctx.font = "bold 22px Arial";
+  ctx.fillText("VLVT STUDIO",45,60);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 32px Arial";
+  ctx.fillText("TOURNAMENT RANKING",45,110);
+
+  ctx.font = "bold 16px Arial";
+  ctx.fillStyle = "#55b3ff";
+  ctx.fillText("RANK",50,165);
+  ctx.fillText("TEAM",170,165);
+  ctx.fillText("ELIMS",750,165);
+  ctx.fillText("BOOYAH",880,165);
+  ctx.fillText("PTS",1050,165);
+
+  data.forEach((team,index)=>{
+    const y = 215 + index*62;
+
+    ctx.strokeStyle = "#15314e";
+    ctx.beginPath();
+    ctx.moveTo(40,y+15);
+    ctx.lineTo(1160,y+15);
+    ctx.stroke();
+
+    ctx.fillStyle = index===0 ? "#ffd36a" : "#55b3ff";
+    ctx.font = "bold 21px Arial";
+    ctx.fillText(String(index+1).padStart(2,"0"),50,y);
+
+    ctx.fillStyle = "#edf5ff";
+    ctx.font = "bold 20px Arial";
+    ctx.fillText(team.name.slice(0,28),170,y);
+
+    ctx.font = "20px Arial";
+    ctx.fillText(String(team.elims),750,y);
+    ctx.fillText(String(team.booyah),900,y);
+
+    ctx.font = "bold 21px Arial";
+    ctx.fillText(String(team.pts),1050,y);
+  });
+
+  const a = document.createElement("a");
+  a.download = "VLVT-STUDIO-RANKING.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+
+$("teamNumber").addEventListener("change",()=>createEditor());
+$("saveButton").addEventListener("click",saveGame);
+$("newButton").addEventListener("click",newGame);
+$("clearInputButton").addEventListener("click",clearInput);
+$("jsonButton").addEventListener("click",exportJSON);
+$("csvButton").addEventListener("click",exportCSV);
+$("pngButton").addEventListener("click",exportPNG);
+$("deleteAllButton").addEventListener("click",deleteAll);
+
+$("gameList").addEventListener("click",event=>{
+  const edit = event.target.closest("[data-edit]");
+  const del = event.target.closest("[data-delete]");
+
+  if(edit) editGame(Number(edit.dataset.edit));
+  if(del) deleteGame(Number(del.dataset.delete));
+});
+
+loadData();
+createEditor();
+renderAll();
+</script>
+</body>
+</html>
